@@ -1,15 +1,57 @@
+// =====================================================
+// Footer  -  shown at the bottom of every page
+// =====================================================
+import { Fragment } from "react";
+import { Link } from "react-router-dom";
 
-// ---------- C. Footer ----------
-export default function Footer() {
+const navigateLinks = [
+  { label: "Home", to: "/home" },
+  { label: "Tasks", to: "/tasks" },
+  { label: "Calendar", to: "/calendar" },
+  { label: "Subjects", to: "/subjects" },
+  { label: "Progress", to: "/progress" }
+];
+
+const exploreLinks = [
+  { label: "About Folio", to: "/about" },
+  { label: "Task Manager", to: "/tasks" },
+  { label: "Study Schedule", to: "/calendar" },
+  { label: "Your Subjects", to: "/subjects" },
+  { label: "Your Progress", to: "/progress" }
+];
+
+const bottomLinks = [
+  { label: "About", to: "/about" },
+  { label: "Tasks", to: "/tasks" },
+  { label: "Schedule", to: "/calendar" }
+];
+
+// the Landing page footer is for visitors who are not signed in yet
+const landingLinks = {
+  explore: [
+    { label: "About Folio", to: "/about" },
+    { label: "Sign in", to: "/signin" }
+  ],
+  bottom: [
+    { label: "About", to: "/about" },
+    { label: "Sign in", to: "/signin" }
+  ]
+};
+
+export default function Footer({ variant, onFeaturesClick }) {
+  const onLanding = variant === "landing";
+  const explore = onLanding ? landingLinks.explore : exploreLinks;
+  const bottom = onLanding ? landingLinks.bottom : bottomLinks;
+
   return (
     <footer className="site-footer">
       <div className="footer-main">
 
         <div className="footer-brand">
-          <a href="/" className="footer-logo">
+          <Link to={onLanding ? "/" : "/home"} className="footer-logo">
             <span className="footer-logo-mark">F</span>
             <span>Folio</span>
-          </a>
+          </Link>
           <p className="footer-description">
             A smarter way for students to organize tasks, manage schedules, and stay on track.
           </p>
@@ -21,30 +63,27 @@ export default function Footer() {
 
         <div className="footer-column">
           <h4>Navigate</h4>
-          <a href="/">Home</a>
-          <a href="/pages/tasks.html">Tasks</a>
-          <a href="/pages/schedule.html">Calendar</a>
-          <a href="/pages/subjects.html">Subjects</a>
-          <a href="/pages/progress.html">Progress</a>
+          {navigateLinks.map(function (link) {
+            return <Link key={link.label} to={link.to}>{link.label}</Link>;
+          })}
         </div>
 
         <div className="footer-column">
           <h4>Explore</h4>
-          <a href="/pages/about.html">About Folio</a>
-          <a href="/pages/tasks.html">Task Manager</a>
-          <a href="/pages/schedule.html">Study Schedule</a>
-          <a href="/pages/subjects.html">Your Subjects</a>
-          <a href="/pages/progress.html">Your Progress</a>
+          {explore.map(function (link) {
+            return <Link key={link.label} to={link.to}>{link.label}</Link>;
+          })}
+          {onLanding && <a href="#features" onClick={function (e) { e.preventDefault(); onFeaturesClick(); }}>Features</a>}
         </div>
 
         <div className="footer-cta">
           <div className="footer-cta-icon">✦</div>
           <h3>Stay organized.</h3>
           <p>Plan your work, track your progress, and make every study session count.</p>
-          <a href="/pages/tasks.html" className="footer-cta-btn">
-            Start Planning
+          <Link to={onLanding ? "/signin" : "/tasks"} className="footer-cta-btn">
+            {onLanding ? "Get Started" : "Start Planning"}
             <span>→</span>
-          </a>
+          </Link>
         </div>
 
       </div>
@@ -52,11 +91,14 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-copyright">© 2026 Folio. Built for better study days.</div>
         <div className="footer-bottom-links">
-          <a href="/pages/about.html">About</a>
-          <span>•</span>
-          <a href="/pages/tasks.html">Tasks</a>
-          <span>•</span>
-          <a href="/pages/schedule.html">Schedule</a>
+          {bottom.map(function (link, index) {
+            return (
+              <Fragment key={link.label}>
+                {index > 0 && <span>•</span>}
+                <Link to={link.to}>{link.label}</Link>
+              </Fragment>
+            );
+          })}
         </div>
         <div className="footer-made">Student Task Management System</div>
       </div>

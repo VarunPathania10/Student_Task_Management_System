@@ -1,0 +1,406 @@
+/* ============================================================
+   FOLIO — COMPONENTS CSS
+   Styles for the parts added in the React version:
+   modal, toasts, search, loading states, team, app screens
+   ============================================================ */
+
+/* ---------- Small shared bits ---------- */
+
+.nav-list {
+  display: flex;
+  gap: 4px;
+  flex-direction: inherit;
+}
+
+.nav-menu li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-icon {
+  opacity: 0.75;
+}
+
+.chip-violet {
+  color: var(--violet);
+  background: rgba(139, 131, 224, 0.14);
+}
+
+.form-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-note.note-error {
+  color: var(--rose);
+}
+
+.form-note.note-ok {
+  color: var(--teal);
+}
+
+.form-grid-4 {
+  grid-template-columns: 2fr 1fr 2fr 1fr;
+}
+
+.task-card.is-overdue {
+  border-color: rgba(226, 99, 122, 0.4);
+}
+
+.icon-btn svg,
+.btn svg {
+  flex-shrink: 0;
+}
+
+.btn:disabled,
+.signin-button:disabled,
+.guest-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+button.guest-button {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.btn {
+  font-family: inherit;
+  color: inherit;
+}
+
+button.btn-primary {
+  color: var(--ink-900);
+}
+
+.btn-danger {
+  background: var(--rose);
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover {
+  box-shadow: 0 10px 24px -8px rgba(226, 99, 122, 0.55);
+}
+
+/* visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.filter-pill:focus-visible + label {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.spin {
+  animation: folio-spin 0.9s linear infinite;
+}
+
+@keyframes folio-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Search + filters toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  max-width: 440px;
+  padding: 0 14px;
+
+  background: var(--ink-700);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+
+  color: var(--text-dim);
+  transition: border-color 0.2s var(--ease);
+}
+
+.search-box:focus-within {
+  border-color: var(--gold);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--text-hi);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.search-box input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  color: var(--text-hi);
+}
+
+.filter-item {
+  display: contents;
+}
+
+/* ---------- Subject card links ---------- */
+
+.subject-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  background: rgba(5, 6, 12, 0.7);
+  animation: folio-fade 0.18s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+
+  background: var(--ink-800-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+
+  animation: folio-rise 0.22s var(--ease);
+}
+
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@keyframes folio-fade {
+  from { opacity: 0; }
+}
+
+@keyframes folio-rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- Toasts ---------- */
+
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 300;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 220px;
+  max-width: 340px;
+  padding: 12px 12px 12px 16px;
+
+  background: var(--ink-700);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+
+  font-size: 0.9rem;
+  animation: folio-rise 0.25s var(--ease);
+}
+
+.toast span {
+  flex: 1;
+}
+
+.toast-success svg:first-child {
+  color: var(--teal);
+}
+
+.toast-error svg:first-child {
+  color: var(--rose);
+}
+
+.toast-close {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+/* ---------- Loading / error states ---------- */
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--gold);
+}
+
+.state-error {
+  color: var(--rose);
+}
+
+.state-error p {
+  color: var(--text-mid);
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 10px;
+}
+
+.skeleton {
+  height: 90px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--glass) 0%, var(--glass-hi) 50%, var(--glass) 100%);
+  background-size: 200% 100%;
+  animation: folio-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes folio-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---------- Team (About page) ---------- */
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.team-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 2px;
+}
+
+.team-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+/* ---------- App screens (Landing page) ---------- */
+
+.screen-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.screen-card {
+  margin: 0;
+  overflow: hidden;
+
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.screen-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.screen-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.screen-card figcaption {
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .skeleton,
+  .modal,
+  .modal-backdrop,
+  .toast {
+    animation: none;
+  }
+}

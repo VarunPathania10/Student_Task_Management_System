@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e2338"/><stop offset="1" stop-color="#111423"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aca6ea"/><stop offset="1" stop-color="#8b83e0"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="url(#ring)" stroke-width="3"/>
+  <path d="M20 96 Q64 70 108 96" fill="none" stroke="#8b83e0" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+  <text x="64" y="76" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="40" fill="#aca6ea">UR</text>
+</svg>
